@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Firebase Test</title>
+</head>
+<body>
+    <h1>Firebase Connection Test</h1>
+    <div id="status">Testing Firebase connection...</div>
+    <button onclick="testFirebase()">Test Firebase</button>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js"></script>
+
+    <script>
+        // Your Firebase config
+        const firebaseConfig = {
+            apiKey: "AIzaSyCv16XkuEZq2RiT5CZWh152avsZB74JV9Q",
+            authDomain: "pixdrop-94a40.firebaseapp.com",
+            projectId: "pixdrop-94a40",
+            storageBucket: "pixdrop-94a40.firebasestorage.app",
+            messagingSenderId: "4616170171",
+            appId: "1:4616170171:web:3f80d4fe0525faa1a2d79e"
+        };
+
+        // Initialize Firebase
+        const app = firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+
+        function testFirebase() {
+            document.getElementById('status').textContent = 'Testing connection...';
+
+            // Test Firestore connection
+            db.collection('test').add({
+                message: 'Firebase test',
+                timestamp: new Date()
+            })
+            .then((docRef) => {
+                document.getElementById('status').textContent = '✅ Firebase connected! Document added: ' + docRef.id;
+                console.log('Document written with ID: ', docRef.id);
+            })
+            .catch((error) => {
+                document.getElementById('status').textContent = '❌ Firebase error: ' + error.message;
+                console.error('Error adding document: ', error);
+            });
+        }
+
+        // Auto-test on load
+        window.addEventListener('load', () => {
+            setTimeout(testFirebase, 1000);
+        });
+    </script>
+</body>
+</html>
